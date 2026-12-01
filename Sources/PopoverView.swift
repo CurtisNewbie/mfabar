@@ -110,6 +110,11 @@ struct PopoverView: View {
                 try? await Task.sleep(for: .seconds(1))
             }
         }
+        // Runs in the same update as the open, so the first visible frame shows live codes rather
+        // than whatever `now` was when the app launched.
+        .onChange(of: model.isPopoverOpen) { open in
+            if open { now = .now }
+        }
     }
 
     private func list(at now: Date) -> some View {

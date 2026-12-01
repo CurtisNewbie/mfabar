@@ -14,6 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         popover.contentViewController = host
         popover.behavior = .transient
         popover.delegate = self
+        // The system's popover animation takes ~0.5 s to open and as long to close here, and
+        // `isShown` stays true throughout the close, so a second click is swallowed. The popover
+        // is this app's only UI: appearing and dismissing at once reads as responsive.
+        popover.animates = false
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let icon = NSImage(systemSymbolName: "key.fill", accessibilityDescription: "mfabar")
@@ -33,12 +37,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
     }
 
-    /// The row clock ticks only while the popover is on screen.
-    func popoverDidShow(_ notification: Notification) {
+    /// The row clock ticks only while the popover is on screen. Set on will, not did, so the
+    /// rows are live from the first frame and a close stops the clock immediately.
+    func popoverWillShow(_ notification: Notification) {
         model.setPopoverOpen(true)
     }
 
-    func popoverDidClose(_ notification: Notification) {
+    func popoverWillClose(_ notification: Notification) {
         model.setPopoverOpen(false)
     }
 }
