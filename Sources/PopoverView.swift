@@ -99,14 +99,21 @@ struct PopoverView: View {
         .onChange(of: model.isPopoverOpen) { open in
             if open { now = .now }
         }
+        // A sheet or alert is another window: the app delegate must not read the pointer on it as
+        // having left the popover.
+        .onChange(of: dialogPresented) { model.setDialogPresented($0) }
+    }
+
+    /// True while the popover hosts a sheet or an alert of its own.
+    private var dialogPresented: Bool {
+        sheet != nil || pendingDelete != nil || deleteError != nil
     }
 
     private func list(at now: Date) -> some View {
         ScrollView {
             VStack(spacing: 0) {
                 ForEach(model.entries) { entry in
-                    EntryRow(entry: entry, now: now, masked: maskCodes,
-                             onCopied: { model.dismissPopover?() })
+                    EntryRow(entry: entry, now: now, masked: maskCodes)
                         .contextMenu {
                             Button("Rename") { sheet = .rename(entry) }
                             Button("Delete", role: .destructive) {

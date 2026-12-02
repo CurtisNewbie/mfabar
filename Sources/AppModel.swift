@@ -8,9 +8,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var fileError: String?
     /// True while the popover is on screen, so the row clock ticks only when it can be seen.
     @Published private(set) var isPopoverOpen = false
-    /// Set by the app delegate: closes the popover once a click has done its job, so the row's
-    /// "Copied" state is not left on screen covering the app the code was copied for.
-    var dismissPopover: (() -> Void)?
+    /// True while a sheet or alert of the popover's own is on screen. The pointer is then over
+    /// another window, and that must not read as having left the popover.
+    @Published private(set) var isDialogPresented = false
     private var store: Store
 
     init(store: Store = Store()) {
@@ -29,6 +29,10 @@ final class AppModel: ObservableObject {
 
     func setPopoverOpen(_ open: Bool) {
         isPopoverOpen = open
+    }
+
+    func setDialogPresented(_ shown: Bool) {
+        isDialogPresented = shown
     }
 
     /// The stored entry holding an equal secret, compared after Base32 normalisation.

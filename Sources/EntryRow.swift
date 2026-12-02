@@ -5,9 +5,6 @@ struct EntryRow: View {
     let entry: Entry
     let now: Date
     let masked: Bool
-    /// Runs after a successful copy, so the popover can close and leave the pasteboard for the app
-    /// the code was copied for.
-    let onCopied: () -> Void
 
     @State private var hovered = false
     @State private var copied = false
@@ -56,7 +53,6 @@ struct EntryRow: View {
             guard !Task.isCancelled else { return }
             copied = false
         }
-        onCopied()
     }
 
     /// Clears the "Copied" state early when the code rolls over: the new code was never copied.
