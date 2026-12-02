@@ -8,6 +8,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var fileError: String?
     /// True while the popover is on screen, so the row clock ticks only when it can be seen.
     @Published private(set) var isPopoverOpen = false
+    /// Set by the app delegate: closes the popover once a click has done its job, so the row's
+    /// "Copied" state is not left on screen covering the app the code was copied for.
+    var dismissPopover: (() -> Void)?
     private var store: Store
 
     init(store: Store = Store()) {

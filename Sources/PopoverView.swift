@@ -121,7 +121,8 @@ struct PopoverView: View {
         ScrollView {
             VStack(spacing: 0) {
                 ForEach(model.entries) { entry in
-                    EntryRow(entry: entry, now: now, masked: maskCodes)
+                    EntryRow(entry: entry, now: now, masked: maskCodes,
+                             onCopied: { model.dismissPopover?() })
                         .contextMenu {
                             Button("Rename") { sheet = .rename(entry) }
                             Button("Delete", role: .destructive) {

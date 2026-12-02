@@ -26,6 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         statusItem.button?.imagePosition = .imageOnly
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePopover)
+
+        model.dismissPopover = { [weak self] in self?.popover.performClose(nil) }
     }
 
     @objc private func togglePopover() {
