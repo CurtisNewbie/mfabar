@@ -44,38 +44,22 @@ struct PopoverView: View {
                 .padding(20)
                 .frame(width: Self.width)
             } else if model.entries.isEmpty {
-                VStack(spacing: 10) {
+                VStack(spacing: 0) {
+                    header
+
                     Text("No entries yet")
                         .foregroundStyle(.secondary)
-                    addButton
+                        .padding(20)
                 }
-                .padding(20)
                 .frame(width: Self.width)
             } else {
                 VStack(spacing: 0) {
-                    HStack {
-                        Spacer()
-                        addButton
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.top, 6)
+                    header
 
                     // One subtree across open and closed: the clock drives `now`, it never swaps the list out.
                     list(at: now)
                 }
                 .frame(width: Self.width)
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if model.fileError == nil {
-                VStack(spacing: 0) {
-                    Divider()
-                    Toggle("Mask codes", isOn: $maskCodes)
-                        .toggleStyle(.switch)
-                        .font(.caption)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                }
             }
         }
         .sheet(item: $sheet) { selection in
@@ -133,6 +117,31 @@ struct PopoverView: View {
             }
         }
         .frame(height: Self.rowHeight * CGFloat(min(model.entries.count, Self.visibleRowLimit)))
+    }
+
+    /// The bar above the rows: the only configuration lives behind the gear, and every state that
+    /// can list entries can add one.
+    private var header: some View {
+        HStack(spacing: 6) {
+            Spacer()
+            configMenu
+            addButton
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 6)
+    }
+
+    /// A menu, not a switch, so the list keeps its height and the option stays out of the rows' way.
+    private var configMenu: some View {
+        Menu {
+            Toggle("Mask codes", isOn: $maskCodes)
+        } label: {
+            Image(systemName: "gearshape")
+        }
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        .fixedSize()
+        .help("Settings")
     }
 
     private var addButton: some View {
