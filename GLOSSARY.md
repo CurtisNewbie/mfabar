@@ -25,7 +25,7 @@ The number of seconds a code stays valid, counted from the epoch.
 _Avoid_: Interval, lifetime
 
 **Masked**:
-An entry whose code is displayed as dots until the row is hovered.
+An entry whose code is displayed as dots; nothing reveals the code in place, and clicking still copies it.
 _Avoid_: Hidden, protected
 
 **otpauth URI**:

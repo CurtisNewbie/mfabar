@@ -6,7 +6,6 @@ struct EntryRow: View {
     let now: Date
     let masked: Bool
 
-    @State private var hovered = false
     @State private var copied = false
     @State private var copiedReset: Task<Void, Never>?
 
@@ -31,14 +30,14 @@ struct EntryRow: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 52)
-        .onHover { hovered = $0 }
         .onChange(of: code) { _ in endCopied() }
         .onDisappear { copiedReset?.cancel() }
     }
 
+    /// While masked, the code stays dots: no hover or click reveals it, only the copied value.
     private func display(_ code: String?) -> String {
         guard let code else { return "—" }
-        return masked && !hovered ? TOTP.masked(digits: entry.digits) : TOTP.grouped(code)
+        return masked ? TOTP.masked(digits: entry.digits) : TOTP.grouped(code)
     }
 
     private func copy(_ code: String?) {
